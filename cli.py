@@ -42,8 +42,11 @@ def make_slash_handler(ctx: Any):
     def _handler(args_text: str = "", **_: Any) -> str:
         sub = (args_text or "").strip().lower()
         if sub == "profiles":
-            items = board_profiles.index()
-            rows = [f"  - {p['id']}: {p['name']} ({p['logic_voltage']}V)" for p in items]
+            all_p = board_profiles.all_profiles()
+            rows = [
+                f"  - {p['id']}: {p['name']} ({all_p[p['id']]['logic_voltage']}V)"
+                for p in board_profiles.index()
+            ]
             return "Board profiles:\n" + "\n".join(rows)
         return _format_summary()
 
@@ -88,8 +91,10 @@ def handle(args: Any) -> int:
         if as_json:
             print(json.dumps({"profiles": items}, indent=2))
             return 0
+        all_p = board_profiles.all_profiles()
         for p in items:
-            print(f"{p['id']:24s}  {p['name']} ({p['logic_voltage']}V)")
+            v = all_p[p["id"]]["logic_voltage"]
+            print(f"{p['id']:24s}  {p['name']} ({v}V)")
         return 0
 
     if as_json:

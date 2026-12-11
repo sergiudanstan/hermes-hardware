@@ -174,3 +174,17 @@ def test_hw_lab_report_succeeds_without_hardware() -> None:
     assert res["ok"] is True
     assert res["board_profiles_count"] >= 8
     assert res["i2c_catalog_count"] >= 30
+
+
+def test_cli_profiles_and_slash_command(capsys) -> None:
+    cli_mod = importlib.import_module("hermes_hardware_pkg.cli")
+    rc = cli_mod.handle(SimpleNamespace(hardware_action="profiles", json=False))
+    assert rc == 0
+    out = capsys.readouterr().out
+    assert "arduino_uno_r3" in out
+    assert "5.0V" in out
+
+    slash = cli_mod.make_slash_handler(None)
+    reply = slash("profiles")
+    assert "esp32_devkitc" in reply
+    assert "3.3V" in reply
