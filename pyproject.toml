@@ -1,0 +1,17 @@
+[project]
+name = "hermes-hardware"
+version = "0.1.0"
+description = "Embedded hardware workbench plugin for Hermes Agent (Arduino, ESP32, Pico, STM32)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sergiu-Dan Stan" }]
+dependencies = [
+    "pyserial>=3.5,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]

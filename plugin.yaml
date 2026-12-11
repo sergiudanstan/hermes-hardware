@@ -1,0 +1,27 @@
+name: hardware
+label: Hardware
+version: 0.1.0
+author: Sergiu-Dan Stan
+homepage: https://github.com/sergiudanstan/hermes-hardware
+description: >
+  Embedded hardware workbench for Arduino, ESP32, Raspberry Pi Pico/RP2040,
+  STM32 Nucleo, and Raspberry Pi: USB board discovery, manufacturer-documented
+  pinout profiles, deterministic wiring safety validation, 34-part I2C
+  peripheral identification, bounded serial I/O, and confirm-gated arduino-cli
+  compile/upload.
+requires_hermes: ">=0.23.0"
+python_dependencies:
+  - "pyserial>=3.5,<4"
+provides_tools:
+  - hw_list_boards
+  - hw_board_profile
+  - hw_check_wiring
+  - hw_identify_i2c
+  - hw_serial_read
+  - hw_serial_write
+  - hw_compile_sketch
+  - hw_upload_sketch
+  - hw_lab_report
+provides_hooks: []
+provides_middleware: []
+requires_env: []
