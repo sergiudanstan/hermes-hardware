@@ -112,7 +112,7 @@ def hw_serial_write(args: dict[str, Any] | None = None, **_: Any) -> str:
         port=str(args.get("port") or ""),
         data=args.get("data", ""),
         baud=args.get("baud"),
-        confirm=bool(args.get("confirm", False)),
+        confirm=args.get("confirm") is True,
         append_newline=bool(args.get("append_newline", True)),
         wait_reply_sec=args.get("wait_reply_sec", 1.0),
         max_bytes=args.get("max_bytes", 8_192),
@@ -135,7 +135,7 @@ def hw_upload_sketch(args: dict[str, Any] | None = None, **_: Any) -> str:
         sketch_path=str(args.get("sketch_path") or ""),
         fqbn=str(args.get("fqbn") or ""),
         port=str(args.get("port") or ""),
-        confirm=bool(args.get("confirm", False)),
+        confirm=args.get("confirm") is True,
         compile_first=bool(args.get("compile_first", True)),
     )
 
@@ -266,7 +266,7 @@ _TOOL_SPECS: list[tuple[str, Any, str, dict[str, Any], list[str]]] = [
     (
         "hw_lab_report",
         hw_lab_report,
-        "Return a redacted hardware environment summary: connected boards, arduino-cli availability, and bundled profile/I2C catalog counts.",
+        "Return a local hardware environment summary (may include device identifiers): connected boards, arduino-cli availability, and bundled profile/I2C catalog counts.",
         {},
         [],
     ),

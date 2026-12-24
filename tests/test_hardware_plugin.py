@@ -188,3 +188,30 @@ def test_cli_profiles_and_slash_command(capsys) -> None:
     reply = slash("profiles")
     assert "esp32_devkitc" in reply
     assert "3.3V" in reply
+
+
+@pytest.mark.parametrize("value", [None, False, 0, 1, "false", "true", [], [True], {"approved": True}])
+def test_write_and_upload_refuse_non_boolean_true_without_device_access(value) -> None:
+    """Malformed confirmations must fail before discovering or opening a device."""
+    with (
+        mock.patch.object(boards, "validate_port_path", side_effect=AssertionError("device access forbidden")),
+        mock.patch.object(flash, "find_arduino_cli", side_effect=AssertionError("CLI access forbidden")),
+        mock.patch.object(serial_io, "_import_serial", side_effect=AssertionError("serial access forbidden")),
+        mock.patch.object(flash, "_run_cli", side_effect=AssertionError("subprocess forbidden")),
+    ):
+        write = json.loads(tools.hw_serial_write({"port": "synthetic", "data": "", "confirm": value}))
+        upload = json.loads(tools.hw_upload_sketch({"port": "synthetic", "confirm": value}))
+    assert write["ok"] is False and write["error"]["code"] == "UNCONFIRMED"
+    assert upload["ok"] is False and upload["error"]["code"] == "FLASH_UNCONFIRMED"
+
+
+def test_literal_true_is_forwarded_to_mocked_approval_boundary() -> None:
+    """The positive control replaces both operations; it never touches hardware."""
+    with (
+        mock.patch.object(serial_io, "write_serial", return_value={"written": 0}) as write,
+        mock.patch.object(flash, "upload_sketch", return_value={"uploaded": False}) as upload,
+    ):
+        assert json.loads(tools.hw_serial_write({"confirm": True}))["ok"] is True
+        assert json.loads(tools.hw_upload_sketch({"confirm": True}))["ok"] is True
+        assert write.call_args.kwargs["confirm"] is True
+        assert upload.call_args.kwargs["confirm"] is True

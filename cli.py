@@ -62,7 +62,7 @@ def setup_parser(parser: Any) -> None:
     p_profiles = sub.add_parser("profiles", help="List bundled board pinout profiles")
     p_profiles.add_argument("--json", action="store_true", help="Print JSON output")
 
-    p_report = sub.add_parser("report", help="Print a redacted hardware environment report")
+    p_report = sub.add_parser("report", help="Print a local hardware environment report (may include device identifiers)")
     p_report.add_argument("--json", action="store_true", help="Print JSON output")
 
 
